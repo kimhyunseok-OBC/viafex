@@ -110,6 +110,9 @@ if shutil.which("pdflatex"):
     if shutil.which("xelatex") and shutil.which("fc-list"):
         reset(SRC.replace("- source: algebra-notes.md, Theorem 1", "- source: 군론 노트.md, Theorem 1"))
         c, o = run("render", N, "--draft"); t("PDF with a Korean source", c == 0 and "0 layout problems" in o, o)
+    long = "- source: Viafex library (version abc1234), algebra/a-long-name-for-lecture-notes-2025.pdf, p. 151, Theorem (orbit as on p. 148, second part)"
+    reset(SRC.replace("- source: algebra-notes.md, Theorem 1", long).replace("base-policy: attached", "base-policy: library").replace("kind: attached", "kind: library"))
+    c, o = run("render", N, "--draft"); t("PDF with long sources", c == 0 and "0 layout problems" in o, o)
 else:
     print("skip  PDF (no LaTeX)")
 shutil.rmtree(W, ignore_errors=True)

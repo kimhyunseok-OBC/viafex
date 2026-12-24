@@ -1,6 +1,6 @@
 {
   "name": "viafex",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Viafex turns a mathematician's milestones into a rigorous proof that is easy to read. It judges the gaps between milestones, fills them line by line, audits every step and typesets the result as a PDF.",
   "author": {
     "name": "Hyunseok Kim"

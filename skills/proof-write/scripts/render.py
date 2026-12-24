@@ -152,7 +152,7 @@ def body(c, L):
             elif k == "hyp":
                 tgt.append(r"\stepcounter{pfhyp}" + line(r"\pfhypmark ", s, r, n))
             elif k == "have":
-                tgt.append(line("", s, r, n))
+                tgt.append(line("", re.sub(r"^[a-z](?=[a-z])", lambda m: m.group(0).upper(), s), r, n))
             i += 1
         return i
 
@@ -166,6 +166,19 @@ def body(c, L):
             out.append(r"\pfline{}{%s}{}{%s:%d}" % (linkify(esc(piece), L), c.id, n))
         out.append(r"\end{pfaside}")
     return "\n".join(out)
+
+
+LIB = re.compile(r"^Viafex library \(version (\w+)\), (.+?\.(?:pdf|md|tex|txt|djvu)), *(.*)$", re.I)
+
+
+def source(b, files):
+    """Where a fact comes from; a library file is named in full only once, in the list 'files'."""
+    src = b.fields.get("source", "")
+    m = LIB.match(src)
+    if m:
+        files.setdefault("Viafex library, version %s: %s" % (m.group(1), m.group(2)), None)
+        return "%s, %s" % (os.path.basename(m.group(2)), m.group(3))
+    return src
 
 
 def inherited(L, seen=None):
@@ -252,20 +265,22 @@ def render(path, out, draft, breaks):
     T.append(r"\pfqed")
     if L.base:
         T.append(r"\pfhead{Facts used without proof}")
+        files = {}
         for b in L.base.values():
-            src = b.fields.get("source", "")
+            src = source(b, files)
             if b.fields.get("kind") not in ("attached", "library"):
                 src = "" if b.fields["kind"] == "proved" else src
                 src += {"approved": " (assumed with the author's approval)", "standard": " (standard)", "proved": "(proved separately)"}[b.fields["kind"]]
             T.append(r"\phantomsection\label{%s}" % b.id)
             T.append(r"\pfrow{[%s]}{\textbf{%s.}\enspace %s}{%s}" % (
                 label(b.id, L), esc(b.title), esc(" ".join(x for x in b.body if x.strip())), esc(src)))
-    for name, O in inherited(L).items():
-        facts = [b for b in O.base.values() if b.fields.get("kind") != "proved"]
-        if facts:
-            T.append(r"\pfline{}{The proof of \textit{%s} assumes in turn: %s.}{}{inherited:0}" % (
-                esc(O.meta.get("title", name)),
-                "; ".join("%s (%s)" % (esc(b.title), esc(b.fields.get("source", ""))) for b in facts)))
+        for name, O in inherited(L).items():
+            facts = [b for b in O.base.values() if b.fields.get("kind") != "proved"]
+            if facts:
+                T.append(r"\par\addvspace{\pfstrand}\noindent The proof of \textit{%s} assumes in turn:\par" % esc(O.meta.get("title", name)))
+                T += [r"\pfrow{}{%s}{%s}" % (esc(b.title), esc(source(b, files))) for b in facts]
+        if files:
+            T.append(r"\par\addvspace{\pfstrand}{\small\raggedright %s\par}" % r"\\ ".join(esc(f) for f in files))
     ai = [i for i in L.order if L.cells[i].fields.get("by") == "ai"]
     note = "Checked line by line by an AI audit; not machine verified."
     if waiting:

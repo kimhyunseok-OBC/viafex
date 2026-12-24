@@ -66,4 +66,5 @@
 \newcommand{\pfhead}[1]{\par\pfneed{5\baselineskip}\addvspace{1.6em}\textbf{\large #1}\par\nopagebreak\addvspace{0.4em}}
 % roadmap / fact row: \pfrow{label}{text}{right-hand note}
 \newcommand{\pfrow}[3]{\par\addvspace{0.42em}{\hangindent=5.9em\hangafter=1\noindent\rightskip=0pt plus 3em
-  \makebox[5.9em][l]{#1}#2\pfreason{#3}\par}}
+  \makebox[5.9em][l]{#1}#2\settowidth{\pfw}{\small #3}%
+  \ifdim\pfw>0.8\dimexpr\linewidth-5.9em\relax \newline{\small #3}\else\pfreason{#3}\fi\par}}
