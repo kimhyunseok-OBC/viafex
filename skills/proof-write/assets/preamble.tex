@@ -1,0 +1,69 @@
+% Typeset with Viafex. This document belongs to its author; the layout code below may be used and changed freely in it.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[top=1in,bottom=1.05in,left=1.15in,right=1.15in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{cd}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- spacing: change these four numbers, not single lines ----------
+\newcommand{\pfstretch}{1.18}          % leading inside a line that wraps
+\newlength{\pfgap}   \setlength{\pfgap}{0.50em}    % between two inferences
+\newlength{\pfstrand}\setlength{\pfstrand}{1.15em} % before a new strand of argument
+\newlength{\pfcell}  \setlength{\pfcell}{2.4em}    % before a new step
+\linespread{\pfstretch}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \interlinepenalty=300
+
+% Black text on white. No colour, shading, icons or decorative frames.
+% Structure is shown by bold labels and white space alone.
+
+% New page only if less than #1 is left; unlike \needspace it never invites an early break.
+\newcommand{\pfneed}[1]{\par\ifdim\pagegoal<\maxdimen
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi\fi}
+
+% ---------- one inference = one \pfline{marker}{content}{reason}{id} ----------
+% The reason goes to the right margin; if it does not fit, to its own line.
+\newlength{\pfw}
+\newcommand{\pfline}[4]{\par\addvspace{\pfgap}%
+  \settowidth{\pfw}{#1\ #2}%
+  \ifdim\pfw>1.95\linewidth\typeout{PROOF-LONG #4 content}\fi
+  \settowidth{\pfw}{\small #3}%
+  \ifdim\pfw>0.95\linewidth\typeout{PROOF-LONG #4 reason}\fi
+  {\rightskip=0pt plus 3em\relax\hangindent=1.5em\hangafter=1\noindent
+   #1#2\pfreason{#3}\par}}
+\newcommand{\pfreason}[1]{\if\relax\detokenize{#1}\relax\else
+  {\unskip\nobreak\hfil\penalty50\hskip1.6em\null\nobreak\hfil
+   \mbox{\small #1}\parfillskip=0pt\finalhyphendemerits=0\par}\fi}
+\newcommand{\pfso}{\makebox[1.5em][l]{$\therefore$}}
+\newcommand{\pfnewstrand}{\par\addvspace{\pfstrand}}
+
+% ---------- headings: one form for every step ----------
+% \pfstep{label}{anchor}{statement}
+\newcommand{\pfstep}[3]{\par\addvspace{\pfcell}\pfneed{6\baselineskip}%
+  \phantomsection\label{#2}\noindent\textbf{#1.}\enspace #3\par\nopagebreak\addvspace{0.35em}}
+
+% ---------- blocks ----------
+\newenvironment{pfindent}{\par\begingroup\leftskip=0pt
+  \list{}{\leftmargin=1.6em\rightmargin=0pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt\listparindent=0pt}\item\relax}
+  {\endlist\endgroup}
+\newcommand{\pfcase}[2]{\par\addvspace{\pfstrand}\pfneed{3\baselineskip}\noindent\ifstrempty{#1}{}{\textbf{#1}\enspace}#2\par\nopagebreak}
+% a cited fact whose hypotheses are checked one by one: the only frame in the document
+\newtcolorbox{pfuse}{enhanced,breakable,sharp corners,colback=white,colframe=white,coltext=black,boxrule=0.5pt,
+  borderline={0.4pt}{0pt}{black,dashed},left=8pt,right=8pt,top=5pt,bottom=6pt,before skip=1.0em,after skip=0.9em}
+\newcounter{pfhyp}
+\newcommand{\pfhypmark}{\makebox[2em][l]{(\roman{pfhyp})}}
+\newenvironment{pfaside}[1]{\par\addvspace{0.9em}\begin{pfindent}\small\textit{#1}\par}{\end{pfindent}\par}
+\newcommand{\pfqed}{\par\nobreak\vspace{0.3em}\hfill$\blacksquare$\par}
+\newcommand{\pfhead}[1]{\par\pfneed{5\baselineskip}\addvspace{1.6em}\textbf{\large #1}\par\nopagebreak\addvspace{0.4em}}
+% roadmap / fact row: \pfrow{label}{text}{right-hand note}
+\newcommand{\pfrow}[3]{\par\addvspace{0.42em}{\hangindent=5.9em\hangafter=1\noindent\rightskip=0pt plus 3em
+  \makebox[5.9em][l]{#1}#2\pfreason{#3}\par}}

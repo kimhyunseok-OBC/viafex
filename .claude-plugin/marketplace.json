@@ -1,0 +1,12 @@
+{
+  "name": "viafex",
+  "owner": { "name": "Hyunseok Kim" },
+  "metadata": { "description": "Viafex, the road-maker: from milestones to a readable proof" },
+  "plugins": [
+    {
+      "name": "viafex",
+      "source": "./",
+      "description": "Turns a mathematician's milestones into a rigorous proof that is easy to read, as a PDF"
+    }
+  ]
+}
