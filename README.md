@@ -46,7 +46,7 @@ You will be asked for a folder name and to confirm the milestones. After that it
 
 ## The library
 
-[`library/`](library/) collects notes and openly licensed books that Viafex may cite. It is consulted only if you allow it for the proof at hand. Contributions are used without a review, so look at the facts the PDF lists. [How to contribute](library/README.md)
+[`library/`](library/) collects notes and openly licensed books that Viafex may cite. It is consulted only if you allow it for the proof at hand. Contributions are reviewed before they enter it. [How to contribute](library/README.md)
 
 ## Requirements
 

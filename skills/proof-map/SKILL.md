@@ -96,7 +96,7 @@ Only after "Confirm" set the repaired cells to `keep`, each with a sketch, and r
 
 **If the user attached nothing and facts are needed, ask for the base in the same window**, as a second question: "Which facts may the proof use without proving them?" First run `python scripts/library.py list` to see what the library holds. Options:
 
-- **Use the Viafex library**: facts are taken from the public files on GitHub (kimhyunseok-OBC/viafex, folder library) and cited by file and page. Mention that contributors upload there without a review. Leave this option out if the tool says that the library is empty or cannot be reached.
+- **Use the Viafex library**: facts are taken from the public files on GitHub (kimhyunseok-OBC/viafex, folder library) and cited by file and page. The maintainer has reviewed them, which does not make them free of errors. Leave this option out if the tool says that the library is empty or cannot be reached.
 - **Use standard theorems by name**: from Claude's own knowledge, listed in the PDF
 - **I will attach material**: wait for it, then rebuild the base from it
 

@@ -22,7 +22,7 @@ For every line answer: **from exactly which earlier lines or permitted facts doe
 - `have:` and `meanwhile:`: does the reason really give this, and not something weaker?
 - `so:`: does it follow from the lines just above by logic or arithmetic alone?
 - `def:`: does the object exist, is it well defined, does it lie where the line says?
-- `use:` and every citation: compare with the wording in the packet, and for `attached` and `library` facts with the source page (`python scripts/library.py get PATH`). Nobody reviews the library, so test each fact from it once on small cases; a false one fails every cell that cites it. All hypotheses? Same direction? Not a stronger version from memory? For a fact proved in another ledger: do its conventions match the ones here?
+- `use:` and every citation: compare with the wording in the packet, and for `attached` and `library` facts with the source page (`python scripts/library.py get PATH`). The library is reviewed by a person, who can miss things, so test each fact from it once on small cases; a false one fails every cell that cites it. All hypotheses? Same direction? Not a stronger version from memory? For a fact proved in another ledger: do its conventions match the ones here?
 - `case:`: do the cases cover everything, and can each one occur?
 - strict against weak inequality; division by something that may be 0; equality up to a unit or an isomorphism used as equality
 - the last derived line against the title: every quantifier, every condition
