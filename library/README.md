@@ -10,6 +10,7 @@ This repository is public. Only upload
 
 - **your own notes**, or
 - **books and papers whose license allows sharing** (Creative Commons, GNU FDL, public domain, ...). Free to read on the web is not enough.
+- **material whose author has agreed** to its being published here. Say so in the list below.
 
 No scans or PDFs of commercial textbooks, and no lecture notes of others without their consent, not even for friends: everyone can download what is here. To use such a book, attach it to your own chat instead.
 
@@ -23,6 +24,12 @@ Each file stays under its own license; the GPL of Viafex does not apply to this 
 - Number the theorems, so that they can be cited.
 - On the web: open the folder, **Add file**, **Upload files** (up to 25 MB; with git up to 100 MB). Without write access GitHub turns the upload into a pull request.
 
+## Contents
+
+| File | About | Rights |
+|---|---|---|
+| `algebra/mathematics-3-lecture-notes-2025.pdf` | Mathematics 3, 2025: relations, real numbers, group theory up to group actions (155 pages, English and Korean) | published here with the author's permission; all other rights stay with the author |
+
 ---
 
 ## 한국어
@@ -30,6 +37,6 @@ Each file stays under its own license; the GPL of Viafex does not apply to this 
 증명 없이 써도 되는 정의와 정리를 모아 두는 곳입니다. 자료를 첨부하지 않고 증명을 시작하면, Viafex가 이 폴더를 써도 되는지 묻고 허용한 경우에만 찾아 씁니다.
 
 - **올리면 바로 쓰입니다.** 검토 절차가 없으니 틀린 내용이 없는지 확인하고 올려 주세요.
-- **누구나 볼 수 있습니다.** 직접 쓴 노트나 공유가 허용된 라이선스의 책만 올려 주세요. 시판 교재나 남의 강의록은 안 됩니다. 그런 자료는 자기 채팅에 직접 첨부해서 쓰면 됩니다.
+- **누구나 볼 수 있습니다.** 직접 쓴 노트, 공유가 허용된 라이선스의 책, 저자에게 공개 허락을 받은 자료만 올려 주세요. 허락받은 자료는 위의 목록에 적어 주세요. 시판 교재나 남의 강의록은 안 됩니다. 그런 자료는 자기 채팅에 직접 첨부해서 쓰면 됩니다.
 - 분야별 폴더에, 내용을 알 수 있는 이름으로 넣고, 정리에 번호를 붙여 주세요. 글자가 선택되는 PDF가 스캔본보다 잘 읽힙니다.
 - 첫 쪽이나 파일 이름에 저자와 라이선스를 적어 주세요.
